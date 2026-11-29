@@ -380,6 +380,20 @@ def _call(client, models: list, messages: list, preferred: str | None):
     raise last
 
 
+def friendly_error(e: Exception) -> str:
+    """Turn API failures into a message a reviewer understands (the raw error is kept at the end)."""
+    msg = str(e)
+    low = msg.lower()
+    if "rate limit" in low or "429" in low or "rate_limit" in low:
+        return ("⏳ The free AI quota is busy right now (Groq free tier: 8,000 tokens per minute). "
+                "Please wait about a minute and ask again. Every other page works without the AI.")
+    if "401" in low or "invalid api key" in low or "authentication" in low:
+        return "🔑 The AI key was rejected. Check GROQ_API_KEY in .env or Streamlit secrets."
+    if "connection" in low or "timeout" in low:
+        return "🌐 Could not reach the AI service. Check the internet connection and try again."
+    return f"The AI service returned an error, so nothing was changed. Please try again. (details: {msg[:200]})"
+
+
 def _prune(history: list) -> list:
     """Keep follow-up context but drop raw tool traffic from earlier turns (saves tokens)."""
     last_user = max((i for i, m in enumerate(history) if m["role"] == "user"), default=0)
@@ -411,7 +425,7 @@ def chat(history: list, user_msg: str, ctx: Ctx, api_key: str | None = None) -> 
         try:
             resp, model_used = _call(client, models, messages, model_used)
         except Exception as e:  # noqa: BLE001
-            return {"text": f"LLM error: {e}", "trace": trace, "pending": ctx.pending, "model": model_used}
+            return {"text": friendly_error(e), "trace": trace, "pending": ctx.pending, "model": model_used}
         msg = resp.choices[0].message
         calls = msg.tool_calls or []
         if not calls:

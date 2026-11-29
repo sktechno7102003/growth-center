@@ -83,7 +83,7 @@ if prompt:
     with st.chat_message("user", avatar="🧑‍💼"):
         st.markdown(prompt)
     with st.chat_message("assistant", avatar="🤖"):
-        with st.spinner("Analysing your data…"):
+        with st.spinner("Analysing your data… (on the free AI tier a busy minute can take up to ~60 s)"):
             ctx = C.Ctx(D, a, pending=st.session_state.pending)
             out = C.chat(st.session_state.chat_hist, prompt, ctx, api_key=st.session_state.get("user_key") or None)
     st.session_state.chat_ui.append({"role": "assistant", "text": out["text"], "trace": out["trace"], "model": out["model"]})

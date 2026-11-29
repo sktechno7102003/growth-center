@@ -16,6 +16,19 @@ page_header("🎯 Command Center",
             f"Where we stand on {a:%d %b %Y} against the <b>{h['target_version']}</b>. "
             "Every number follows the source rules: external people only, verified admissions, duplicates removed.")
 
+with st.expander("🧪 New here? A 3-minute test of what this product does", expanded=False):
+    st.markdown("""
+1. **Read the waterfall below**: it explains why we missed the visitor goal.
+2. **Sidebar → click *1 Mar***: the whole app replays that day (projections, the March target plan, no future data).
+3. **🧮 Budget Planner → set the budget to 200000**: an instant re-plan with a P10/P50/P90 range.
+4. **🗂️ Data & Quality → edit a Paid Social spend row → Save**: every page and the copilot recalculate.
+5. **🤖 AI Copilot → "Which campaign should we cut and where should the money go?"**, then **"And its show-up rate?"**. Open *How this was calculated* to see each tool call.
+6. **🤖 AI Copilot → "How many visitors were female?"**: it says the data cannot answer.
+7. **🤖 AI Copilot → "Create a task for the weakest campaign's owner" → Confirm**: the task appears on ✅ Tasks & Decisions.
+
+*Strategy deck, README and code: [github.com/sktechno7102003/growth-center](https://github.com/sktechno7102003/growth-center)*
+""")
+
 # ---------------------------------------------------------------- KPI cards
 c = st.columns(4)
 vis_val = h["visitors"] if h["event_started"] else proj["projected_visitors"]
