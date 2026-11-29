@@ -1,0 +1,111 @@
+{
+ "actual_2025": 2050,
+ "reg_2025": 2800,
+ "identified_2025": 3625,
+ "spend_2025": 274000,
+ "same_mix": 2158.4355892687317,
+ "opt_no_rem": 2737.5909555400117,
+ "opt": 2860.2301427805614,
+ "reminder_vis": 200.93148388168282,
+ "p10": 2650.960696923928,
+ "p50": 2873.185480035905,
+ "p90": 3123.9028931624953,
+ "regs_plan": 3348.858064694714,
+ "cpv_plan": 104.88666471725111,
+ "alloc": [
+  {
+   "campaign_name": "Paid Social",
+   "spend_2025": 93000.0,
+   "spend_plan": 44000.0,
+   "visitors": 241.3,
+   "registrations": 482.6
+  },
+  {
+   "campaign_name": "Creator Partners",
+   "spend_2025": 59000.0,
+   "spend_plan": 0.0,
+   "visitors": 0.0,
+   "registrations": 0.0
+  },
+  {
+   "campaign_name": "Campus Ambassadors",
+   "spend_2025": 42000.0,
+   "spend_plan": 82000.0,
+   "visitors": 623.0,
+   "registrations": 830.6
+  },
+  {
+   "campaign_name": "College Partnerships",
+   "spend_2025": 31000.0,
+   "spend_plan": 77000.0,
+   "visitors": 761.7,
+   "registrations": 890.3
+  },
+  {
+   "campaign_name": "Student Referrals",
+   "spend_2025": 19000.0,
+   "spend_plan": 47000.0,
+   "visitors": 518.4,
+   "registrations": 659.8
+  },
+  {
+   "campaign_name": "Community Groups",
+   "spend_2025": 16000.0,
+   "spend_plan": 23000.0,
+   "visitors": 205.1,
+   "registrations": 248.7
+  },
+  {
+   "campaign_name": "Organic Search",
+   "spend_2025": 14000.0,
+   "spend_plan": 12000.0,
+   "visitors": 184.8,
+   "registrations": 236.9
+  }
+ ],
+ "base": {
+  "Paid Social": {
+   "v0": 340.0,
+   "r0": 680.0,
+   "s0": 93000.0
+  },
+  "Creator Partners": {
+   "v0": 175.0,
+   "r0": 350.0,
+   "s0": 59000.0
+  },
+  "Campus Ambassadors": {
+   "v0": 390.0,
+   "r0": 520.0,
+   "s0": 42000.0
+  },
+  "College Partnerships": {
+   "v0": 385.0,
+   "r0": 450.0,
+   "s0": 31000.0
+  },
+  "Student Referrals": {
+   "v0": 275.0,
+   "r0": 350.0,
+   "s0": 19000.0
+  },
+  "Community Groups": {
+   "v0": 165.0,
+   "r0": 200.0,
+   "s0": 16000.0
+  },
+  "Organic Search": {
+   "v0": 195.0,
+   "r0": 250.0,
+   "s0": 14000.0
+  }
+ },
+ "gate": {
+  "peak_hour_2025": 251,
+  "peak_hour_time_2025": "2025-04-12 11:00:00",
+  "peak_share": 0.1224390243902439,
+  "projected_peak_hour": 351.7900270678108,
+  "gate_capacity_per_hour": 1800,
+  "ok": true
+ }
+}
