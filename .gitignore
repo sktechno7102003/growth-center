@@ -5,3 +5,4 @@ data/growth_center.db
 .DS_Store
 .streamlit/secrets.toml
 *.output
+slides/demo_shots/
