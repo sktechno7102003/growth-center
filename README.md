@@ -84,6 +84,7 @@ Ranked by **ICE** (Impact, Confidence, Ease; 1–10), ties broken by ₹ per inc
 | 🟪 5 | **Ambassadors paid per verified check-in** | +233 | +₹40k | ₹172 | 6.3 |
 
 **Rejected:**
+
 - Broad paid prospecting: ₹ per registration doubled by March.
 - Creator flat fees: only 50% show-up.
 - Celebrity headliner: no data, high fixed cost, gate risk.
@@ -98,6 +99,7 @@ Ranked by **ICE** (Impact, Confidence, Ease; 1–10), ties broken by ₹ per inc
 **Back-test:** the same stop rule the dashboard uses would have flagged Paid Social on **1 Mar 2025**, six weeks before the event.
 
 Every bet has a **leading signal** and a **scale / change / stop** line, reviewed weekly. Checkpoints:
+
 - **T−8 weeks:** paid and referrals
 - **T−4 weeks:** re-plan the budget
 - **T−2 weeks:** reminders start, with a holdout
@@ -141,14 +143,14 @@ sequenceDiagram
     participant CC as Command Center
     participant AI as AI Copilot
     participant T as Tasks
-    CC->>PM: 🚦 Paid Social flagged "Stop / cut" (₹274 per visitor, 192% of blended)
+    CC->>PM: Paid Social flagged Stop / cut, INR 274 per visitor
     PM->>AI: Why, and where should the money go?
-    AI->>AI: get_campaign_metrics → run_budget_plan → calculate
-    AI-->>PM: Cut to retargeting; move ₹ to clubs and referrals (numbers + trace)
+    AI->>AI: get_campaign_metrics, run_budget_plan, calculate
+    AI-->>PM: Cut to retargeting, move budget to clubs and referrals, with trace
     PM->>AI: Create a task for the owner
-    AI-->>PM: Proposed task (owner, due date, KPI) [Confirm / Cancel]
-    PM->>T: ✅ Confirm → saved
-    T-->>CC: KPI tracked: 14 days before vs after
+    AI-->>PM: Proposed task with owner, due date and KPI
+    PM->>T: Confirm, task saved
+    T-->>CC: KPI tracked, 14 days before vs after
 ```
 
 | Page | Assignment requirement | What it does |
@@ -239,6 +241,7 @@ S0 and V0 are recomputed live from the data. A greedy optimiser hands out the bu
 | Manual | ✔ | Every page on two snapshot dates, locally and on the deployed app |
 
 Notes on the eval:
+
 - Expected answers are computed live, so the eval stays valid when the data changes.
 - The one marked failure actually answered correctly (*"0 people – the event hasn't started yet"*), but the checker missed the curly apostrophe. The checker has since been fixed.
 - Earlier runs caught three real issues, all fixed:
@@ -286,6 +289,7 @@ No templates were reused. All code was written for this assignment.
 ## 💡 Why this matters for RISA
 
 A registration that never turns into a visit is the same problem as a **therapy order that never turns into a treatment start**. The same playbook applies:
+
 - Measure the real outcome, not the vanity metric.
 - Find the stage where people drop out.
 - Put money where conversion actually happens.
